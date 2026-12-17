@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
-import { X, ExternalLink, CheckCircle2, AlertCircle, Cpu, Layers, GitBranch, ArrowRight, ShieldCheck } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, AlertCircle, Cpu, Layers, GitBranch, ArrowRight, ShieldCheck, Globe } from 'lucide-react';
 import { Github } from '../Icons';
 import './CaseStudyModal.css';
 
-export default function CaseStudyModal({ project, onClose }) {
+export default function CaseStudyModal({ project, onClose, onOpenOcean3D }) {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -42,6 +42,18 @@ export default function CaseStudyModal({ project, onClose }) {
           </button>
         </div>
 
+        {/* Featured Visual Banner */}
+        {project.imageUrl && (
+          <div className="case-study-banner-wrap">
+            <img
+              src={project.imageUrl}
+              alt={`${project.title} Architecture Preview`}
+              className="case-study-banner-img"
+            />
+            <div className="case-study-banner-overlay" />
+          </div>
+        )}
+
         {/* Title & Core Meta */}
         <div className="case-study-hero">
           <h2 id="case-study-title" className="case-study-title">{project.title}</h2>
@@ -61,6 +73,26 @@ export default function CaseStudyModal({ project, onClose }) {
               <span className="meta-value">{project.role}</span>
             </div>
           </div>
+
+          {project.has3DInteractive && (
+            <div className="cs-3d-launch-banner" style={{ marginTop: '1.25rem' }}>
+              <button
+                onClick={() => {
+                  if (onOpenOcean3D) onOpenOcean3D();
+                }}
+                className="btn btn-primary"
+                style={{
+                  width: '100%',
+                  background: 'linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)',
+                  boxShadow: '0 0 20px rgba(6, 182, 212, 0.35)',
+                  fontWeight: 700
+                }}
+              >
+                <Globe size={18} />
+                <span>Launch Live Interactive 3D WebGL Ocean Simulation</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Modal Body */}

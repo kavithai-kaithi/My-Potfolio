@@ -1,0 +1,281 @@
+.hero-3d-wrapper {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(16, 24, 39, 0.4) 0%, rgba(8, 11, 20, 0.8) 100%);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 0 40px rgba(54, 217, 245, 0.05);
+}
+
+.hero-3d-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  outline: none;
+}
+
+.hero-3d-canvas:active {
+  cursor: grabbing;
+}
+
+/* Floating HUD Controls */
+.hero-3d-hud {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(16, 24, 39, 0.85);
+  backdrop-filter: blur(12px);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  letter-spacing: 0.02em;
+}
+
+.hud-control-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: rgba(16, 24, 39, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.hud-control-btn:hover {
+  color: var(--cyan-primary);
+  border-color: var(--cyan-primary);
+  transform: scale(1.08);
+}
+
+/* 3D Concept Select Chips */
+.hero-3d-chips {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+  max-width: 95%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.node-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(16, 24, 39, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.node-chip:hover {
+  color: var(--text-primary);
+  background: rgba(21, 31, 50, 0.95);
+  transform: translateY(-2px);
+}
+
+.node-chip.active {
+  color: var(--text-primary);
+  background: rgba(28, 42, 68, 0.95);
+  box-shadow: 0 0 15px var(--chip-color);
+}
+
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Floating Inspector Card for Active Node */
+.active-node-card {
+  position: absolute;
+  top: 4.5rem;
+  right: 1.25rem;
+  width: 290px;
+  background: rgba(16, 24, 39, 0.92);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  z-index: 20;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+  animation: nodeFadeIn 0.25s ease-out;
+}
+
+@keyframes nodeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.node-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  position: relative;
+}
+
+.node-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.node-card-title-group {
+  flex: 1;
+}
+
+.node-card-subtitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.node-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.node-card-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0.2rem;
+  line-height: 1;
+  transition: color var(--transition-fast);
+}
+
+.node-card-close:hover {
+  color: var(--text-primary);
+}
+
+.node-card-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Fallback Animation (When WebGL unavailable or reduced-motion) */
+.hero-3d-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.fallback-orb {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--cyan-primary), #101827 80%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  box-shadow: 0 0 45px var(--cyan-glow);
+  z-index: 2;
+}
+
+.fallback-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(85, 119, 255, 0.35);
+  animation: spinRing 25s linear infinite;
+}
+
+.fallback-ring.ring-1 {
+  width: 260px;
+  height: 260px;
+}
+
+.fallback-ring.ring-2 {
+  width: 380px;
+  height: 380px;
+  border-color: rgba(155, 108, 255, 0.25);
+  animation-duration: 40s;
+  animation-direction: reverse;
+}
+
+@keyframes spinRing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 991px) {
+  .hero-3d-wrapper {
+    height: 440px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-3d-wrapper {
+    height: 360px;
+  }
+  .active-node-card {
+    top: auto;
+    bottom: 4.5rem;
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+  }
+}

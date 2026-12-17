@@ -1,5 +1,5 @@
 import React from 'react';
-import { User, GraduationCap, Award, BookOpen, Compass, Code, CheckCircle, Terminal } from 'lucide-react';
+import { User, GraduationCap, Award, BookOpen, Compass, Code, CheckCircle, FileText, Sparkles, Brain, HeartHandshake } from 'lucide-react';
 import { profileData } from '../../data/profileData';
 import './About.css';
 
@@ -7,15 +7,15 @@ export default function About({ onOpenResume }) {
   const coreValues = [
     {
       title: "Human-Centered Problem Solving",
-      desc: "Every project starts with a real friction point—whether streamlining engineering admissions counseling or making 4000m-deep oceanographic models accessible in any mobile browser."
+      desc: "Every project starts with a real friction point—whether streamlining engineering admissions counseling or making 4000m-deep oceanographic models easier to explore in the browser."
     },
     {
       title: "End-to-End Ownership",
-      desc: "From designing normalized relational & vector schemas to crafting responsive 60fps UIs, I take pride in understanding and connecting every layer of the modern web stack."
+      desc: "From designing relational and vector schemas to crafting responsive UIs, I enjoy understanding and connecting every layer of the web stack."
     },
     {
       title: "Clarity & Maintainability",
-      desc: "I believe code is read far more often than it is written. I value clean component boundaries, self-documenting architectures, and rigorous error handling."
+      desc: "Code is read far more often than it is written. I prioritize clean component boundaries, self-documenting structure, and clear error handling."
     }
   ];
 
@@ -25,20 +25,20 @@ export default function About({ onOpenResume }) {
         {/* Section Header */}
         <div className="section-header">
           <div className="section-eyebrow">
-            <User size={14} />
+            <User size={14} className="text-terracotta" />
             <span>Background & Identity</span>
           </div>
           <h2 className="section-title">
-            About <span className="text-gradient">Bala Subbramanian I</span>
+            About <span className="text-terracotta">{profileData.name}</span>
           </h2>
           <p className="section-subtitle">
-            An engineer bridging data science logic with modern full-stack web craftsmanship.
+            An engineer combining data science foundations with modern full-stack web development.
           </p>
         </div>
 
         {/* Main Content Layout */}
         <div className="about-grid">
-          {/* Left Column: Narrative */}
+          {/* Left Column: Editorial Narrative & Principles */}
           <div className="about-narrative">
             <div className="glass-card bio-card">
               <h3 className="about-card-title">My Journey Into Software Engineering</h3>
@@ -50,7 +50,7 @@ export default function About({ onOpenResume }) {
 
               <div className="quote-box">
                 <p className="quote-text">
-                  “I gravitated toward Full-Stack Engineering because algorithms and data models only create lasting value when wrapped in accessible, lightning-fast interfaces that people love using.”
+                  “I gravitated toward Full-Stack Engineering because algorithms and data models create lasting value when paired with accessible, responsive interfaces that people love using.”
                 </p>
               </div>
 
@@ -61,7 +61,7 @@ export default function About({ onOpenResume }) {
                   {coreValues.map((val, idx) => (
                     <div key={idx} className="pillar-item">
                       <div className="pillar-bullet">
-                        <CheckCircle size={16} className="text-cyan" />
+                        <CheckCircle size={16} className="text-terracotta" />
                       </div>
                       <div>
                         <h5 className="pillar-title">{val.title}</h5>
@@ -74,62 +74,106 @@ export default function About({ onOpenResume }) {
             </div>
           </div>
 
-          {/* Right Column: Verified Education & Institution Card */}
-          <div className="about-education-col">
-            <div className="glass-card education-card">
-              <div className="edu-top-badge">
-                <GraduationCap size={24} className="text-cyan" />
-                <span className="badge badge-cyan">Class of {profileData.education.graduationYear}</span>
+          {/* Right Column: 2x2 Fact Cards Grid (Blueprint Specification) */}
+          <div className="about-facts-col">
+            <div className="fact-cards-grid">
+              {/* Fact 1: Education */}
+              <div className="glass-card fact-card">
+                <div className="fact-card-header">
+                  <div className="fact-icon-wrap">
+                    <GraduationCap size={20} className="text-terracotta" />
+                  </div>
+                  <div>
+                    <span className="fact-label">Education</span>
+                    <h4 className="fact-title">B.Tech AI & Data Science</h4>
+                  </div>
+                </div>
+                <p className="fact-desc">
+                  Ramco Institute of Technology (Class of 2025). Grounded in data structures, algorithms, databases, and modern web architectures.
+                </p>
+                <div className="fact-tags">
+                  <span className="fact-tag">Web Dev</span>
+                  <span className="fact-tag">DBMS</span>
+                  <span className="fact-tag">Algorithms</span>
+                </div>
               </div>
 
-              <h3 className="edu-degree">{profileData.education.degree}</h3>
-              <p className="edu-institution">{profileData.education.institution}</p>
-              <p className="edu-location">{profileData.education.location}</p>
-
-              <div className="edu-divider" />
-
-              <h4 className="coursework-title">
-                <BookOpen size={16} className="text-violet" />
-                Verified Coursework & Foundations:
-              </h4>
-
-              <div className="coursework-tags">
-                {profileData.education.coursework.map((course, idx) => (
-                  <span key={idx} className="course-tag">
-                    {course}
-                  </span>
-                ))}
+              {/* Fact 2: Core Focus */}
+              <div className="glass-card fact-card">
+                <div className="fact-card-header">
+                  <div className="fact-icon-wrap">
+                    <Code size={20} className="text-terracotta" />
+                  </div>
+                  <div>
+                    <span className="fact-label">Core Focus</span>
+                    <h4 className="fact-title">Full-Stack Systems</h4>
+                  </div>
+                </div>
+                <p className="fact-desc">
+                  Building responsive React interfaces backed by Python/FastAPI, Node.js, and PostgreSQL/Supabase.
+                </p>
+                <div className="fact-tags">
+                  <span className="fact-tag">React 18</span>
+                  <span className="fact-tag">FastAPI</span>
+                  <span className="fact-tag">PostgreSQL</span>
+                </div>
               </div>
 
-              <div className="edu-action-box">
-                <button onClick={onOpenResume} className="btn btn-outline-cyan btn-sm" style={{ width: '100%' }}>
-                  <Award size={16} />
-                  View Academic Credentials in Resume
-                </button>
+              {/* Fact 3: Currently Exploring */}
+              <div className="glass-card fact-card">
+                <div className="fact-card-header">
+                  <div className="fact-icon-wrap">
+                    <Brain size={20} className="text-terracotta" />
+                  </div>
+                  <div>
+                    <span className="fact-label">Currently Exploring</span>
+                    <h4 className="fact-title">Advanced Systems</h4>
+                  </div>
+                </div>
+                <p className="fact-desc">
+                  Strengthening TypeScript patterns, LLM function-calling workflows with Google Gemini, and WebGL/Three.js visualizations.
+                </p>
+                <div className="fact-tags">
+                  <span className="fact-tag">TypeScript</span>
+                  <span className="fact-tag">Gemini API</span>
+                  <span className="fact-tag">Three.js</span>
+                </div>
+              </div>
+
+              {/* Fact 4: Creative Discipline */}
+              <div className="glass-card fact-card">
+                <div className="fact-card-header">
+                  <div className="fact-icon-wrap">
+                    <Sparkles size={20} className="text-terracotta" />
+                  </div>
+                  <div>
+                    <span className="fact-label">Interests & Discipline</span>
+                    <h4 className="fact-title">Tamil Poetry & Hackathons</h4>
+                  </div>
+                </div>
+                <p className="fact-desc">
+                  Writing original Tamil poetry to practice concise expression, combined with coordinating 150+ student developers in campus hackathons.
+                </p>
+                <div className="fact-tags">
+                  <span className="fact-tag">Tamil Verse</span>
+                  <span className="fact-tag">Event Lead</span>
+                  <span className="fact-tag">SIH '24</span>
+                </div>
               </div>
             </div>
 
-            {/* Quick Facts Card */}
-            <div className="glass-card quick-facts-card">
-              <h4 className="facts-heading">Quick Recruiter Facts:</h4>
-              <ul className="facts-list">
-                <li>
-                  <span className="fact-label">Location:</span>
-                  <span className="fact-val">{profileData.location}</span>
-                </li>
-                <li>
-                  <span className="fact-label">Target Role:</span>
-                  <span className="fact-val text-cyan">Full-Stack Developer</span>
-                </li>
-                <li>
-                  <span className="fact-label">Primary Stack:</span>
-                  <span className="fact-val">React, Node.js, Python, PostgreSQL</span>
-                </li>
-                <li>
-                  <span className="fact-label">Availability:</span>
-                  <span className="fact-val text-emerald">Immediate / Entry-Level</span>
-                </li>
-              </ul>
+            {/* Quick Resume CTA Banner */}
+            <div className="about-resume-cta glass-card">
+              <div className="resume-cta-content">
+                <FileText size={22} className="text-terracotta" />
+                <div>
+                  <h4 className="resume-cta-title">Looking for verified qualifications?</h4>
+                  <p className="resume-cta-desc">Review complete academic coursework, project history, and hackathon milestones.</p>
+                </div>
+              </div>
+              <button onClick={onOpenResume} className="btn btn-primary">
+                <span>View Full Resume</span>
+              </button>
             </div>
           </div>
         </div>

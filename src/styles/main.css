@@ -1,7 +1,10 @@
 @import './variables.css';
+@import './motion-background.css';
 
 /* Reset & Box Sizing */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -11,64 +14,53 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font-body);
-  background-color: var(--bg-primary);
+  background-color: var(--bg-base);
   color: var(--text-primary);
   line-height: 1.65;
   min-height: 100vh;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
-/* Background Atmospheric Canvas */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-image: var(--gradient-mesh);
-  pointer-events: none;
-  z-index: 0;
+/* App Shell Layering above 3-Layer Background System */
+.portfolio-app {
+  position: relative;
+  min-height: 100vh;
 }
 
-/* Subtle Technical Grid Overlay */
-body::after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-  background-size: 48px 48px;
-  pointer-events: none;
-  z-index: 0;
+.portfolio-app>main,
+.portfolio-app>footer {
+  position: relative;
+  z-index: 1;
 }
 
 /* Accessible Focus States */
 :focus-visible {
-  outline: 2px solid var(--cyan-bright);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
 
 /* Selection */
 ::selection {
-  background: rgba(6, 182, 212, 0.35);
+  background: rgba(217, 104, 70, 0.35);
   color: #ffffff;
 }
 
 /* Typography Hierarchy */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   color: var(--text-primary);
   line-height: 1.25;
@@ -113,8 +105,8 @@ button {
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
   position: relative;
   z-index: 1;
 }
@@ -126,24 +118,56 @@ button {
   }
 }
 
+/* Laptop & Desktop (1280px) */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1240px;
+  }
+}
+
+/* High-Resolution Screens & Standard Projectors (1440px+) */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1360px;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Ultra-Wide Displays & 4K Projector Screens (1920px+) */
+@media (min-width: 1920px) {
+  .container {
+    max-width: 1480px;
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
 /* Section Spacing */
 .section {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
   position: relative;
   z-index: 1;
 }
 
+@media (min-width: 768px) {
+  .section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
 @media (min-width: 992px) {
   .section {
-    padding-top: 7rem;
-    padding-bottom: 7rem;
+    padding-top: 6.5rem;
+    padding-bottom: 6.5rem;
   }
 }
 
 /* Section Header Component */
 .section-header {
-  margin-bottom: 3.5rem;
+  margin-bottom: 3rem;
   text-align: center;
 }
 
@@ -154,12 +178,12 @@ button {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--cyan-bright);
+  color: var(--accent-primary);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   padding: 0.35rem 0.9rem;
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.25);
+  background: var(--accent-subtle);
+  border: 1px solid var(--border-medium);
   border-radius: var(--radius-full);
   margin-bottom: 1rem;
 }
@@ -172,8 +196,18 @@ button {
   max-width: 640px;
   margin-left: auto;
   margin-right: auto;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--text-secondary);
+}
+
+@media (min-width: 768px) {
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.1rem;
+  }
 }
 
 /* Card Surface */
@@ -204,44 +238,49 @@ button {
   font-weight: 600;
   font-size: 0.95rem;
   padding: 0.75rem 1.5rem;
+  min-height: 44px;
   border-radius: var(--radius-md);
   transition: all var(--transition-normal);
   white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
 }
 
 .btn-primary {
-  background: var(--gradient-accent);
+  background: var(--accent-primary);
   color: #ffffff;
   border: 1px solid transparent;
-  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+  box-shadow: 0 4px 15px rgba(217, 104, 70, 0.3);
 }
 
 .btn-primary:hover {
+  background: var(--accent-bright);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.45);
+  box-shadow: 0 6px 20px rgba(217, 104, 70, 0.45);
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-card);
   color: var(--text-primary);
   border: 1px solid var(--border-medium);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--cyan-bright);
+  background: var(--bg-card-hover);
+  border-color: var(--accent-primary);
   transform: translateY(-2px);
 }
 
 .btn-outline-cyan {
-  background: rgba(6, 182, 212, 0.08);
-  color: var(--cyan-bright);
-  border: 1px solid rgba(6, 182, 212, 0.4);
+  background: var(--accent-subtle);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-medium);
 }
 
 .btn-outline-cyan:hover {
-  background: rgba(6, 182, 212, 0.2);
-  border-color: var(--cyan-bright);
+  background: rgba(217, 104, 70, 0.2);
+  border-color: var(--accent-primary);
 }
 
 .btn-ghost {
@@ -250,8 +289,8 @@ button {
 }
 
 .btn-ghost:hover {
-  color: var(--cyan-bright);
-  background: rgba(6, 182, 212, 0.08);
+  color: var(--accent-primary);
+  background: var(--accent-subtle);
 }
 
 /* Badges */
@@ -264,32 +303,39 @@ button {
   font-weight: 500;
   padding: 0.25rem 0.65rem;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bg-tertiary);
   color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
 }
 
 .badge-cyan {
-  background: rgba(6, 182, 212, 0.12);
-  color: var(--cyan-bright);
-  border-color: rgba(6, 182, 212, 0.3);
+  background: var(--accent-subtle);
+  color: var(--accent-primary);
+  border-color: var(--border-medium);
 }
 
 .badge-violet {
-  background: rgba(139, 92, 246, 0.12);
-  color: var(--violet-bright);
-  border-color: rgba(139, 92, 246, 0.3);
+  background: rgba(224, 159, 62, 0.14);
+  color: var(--amber-accent);
+  border-color: rgba(224, 159, 62, 0.35);
 }
 
 .badge-emerald {
-  background: rgba(16, 185, 129, 0.12);
+  background: rgba(88, 129, 87, 0.15);
   color: var(--emerald-accent);
-  border-color: rgba(16, 185, 129, 0.3);
+  border-color: rgba(88, 129, 87, 0.38);
+}
+
+/* Text Accent Utilities */
+.text-terracotta,
+.text-cyan {
+  color: var(--accent-primary);
 }
 
 /* Text Gradient */
 .text-gradient {
   background: var(--gradient-accent);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -322,19 +368,45 @@ button {
   animation: scaleUp 250ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@media (max-width: 600px) {
+  .modal-overlay {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .modal-content {
+    max-height: 94vh;
+    border-radius: var(--radius-lg);
+  }
+}
+
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes scaleUp {
-  from { opacity: 0; transform: scale(0.95) translateY(10px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

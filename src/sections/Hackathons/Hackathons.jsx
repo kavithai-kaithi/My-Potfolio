@@ -10,14 +10,14 @@ export default function Hackathons() {
         {/* Section Header */}
         <div className="section-header">
           <div className="section-eyebrow">
-            <Trophy size={14} />
+            <Trophy size={14} className="text-terracotta" />
             <span>Collaboration & High-Pressure Sprints</span>
           </div>
           <h2 className="section-title">
-            Hackathons & <span className="text-gradient">Tech Community</span>
+            Hackathons, Activities & <span className="text-terracotta">Leadership</span>
           </h2>
           <p className="section-subtitle">
-            Rapid prototyping, collaborative problem-solving, and organizing large-scale student developer challenges under high-stakes timelines.
+            Rapid prototyping, collaborative problem-solving, and organizing student developer events under tight timelines.
           </p>
         </div>
 

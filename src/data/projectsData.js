@@ -7,16 +7,17 @@ export const projectsData = [
     categoryKey: "fullstack",
     status: "Completed",
     timeline: "2024 - 2025",
-    oneLiner: "Intelligent spatial discovery platform for engineering colleges across Tamil Nadu with verified coordinates and cutoff analysis.",
-    role: "Full-Stack Architect & Data Lead",
+    imageUrl: "/images/projects/ai-college-finder.jpg",
+    oneLiner: "Spatial discovery platform for engineering colleges across Tamil Nadu with geocoded coordinates and Anna University counseling cutoff analysis.",
+    role: "Individual / Core Contributor",
     teamSize: "Individual / Core Contributor",
-    contribution: "Engineered responsive React interface, curated and verified 100+ institution geo-datasets, implemented multi-criteria radius and cutoff search, and integrated Supabase/PostgreSQL with saved student preference pipelines.",
+    contribution: "Engineered responsive React interface, compiled and cleaned 100+ institution geo-datasets, implemented multi-criteria radius and cutoff search, and integrated Supabase/PostgreSQL with saved student preference pipelines.",
     technologies: ["React", "JavaScript", "Supabase", "PostgreSQL", "Leaflet Maps API", "REST APIs", "CSS Modules"],
-    accentColor: "#06b6d4",
+    accentColor: "#D96846",
     demoUrl: "https://github.com/balasubbramanian",
     githubUrl: "https://github.com/balasubbramanian/ai-college-finder",
     highlights: [
-      "100+ verified engineering institutions with geocoded coordinates & Anna University counseling codes",
+      "100+ engineering institutions across Tamil Nadu with geocoded coordinates & Anna University counseling codes",
       "Interactive map exploration with real-time radius filtering and landmark-assisted routing",
       "Instant multi-criteria cutoff comparison across branches and seat categories",
       "Sub-100ms client-side search execution with responsive bookmarking"
@@ -44,63 +45,21 @@ export const projectsData = [
     }
   },
   {
-    id: "faculty-resource-platform",
-    title: "Faculty Knowledge & Resource Platform",
-    featured: true,
-    category: "AI & Full-Stack",
-    categoryKey: "ai",
-    status: "Completed",
-    timeline: "2024",
-    oneLiner: "Cross-department academic repository with intelligent semantic search and PDF lecture syllabus matching.",
-    role: "Full-Stack & Backend Integration Lead",
-    teamSize: "Team Project (3 Members)",
-    contribution: "Built the unified React/Next user experience, implemented FastAPI document ingestion pipelines with PyMuPDF, configured PostgreSQL vector similarity queries, and designed the permission-governed resource upload dashboard.",
-    technologies: ["React", "FastAPI", "Python", "PostgreSQL", "pgvector", "PyMuPDF", "Docker"],
-    accentColor: "#8b5cf6",
-    demoUrl: "https://github.com/balasubbramanian",
-    githubUrl: "https://github.com/balasubbramanian/faculty-resource-platform",
-    highlights: [
-      "Semantic vector search over lecture notes, question banks, and research publications",
-      "Automated PDF syllabus indexing and tag generation via PyMuPDF text extraction",
-      "Departmental knowledge hub bridging interdisciplinary teaching materials",
-      "Role-based access control with peer ratings and commentary threads"
-    ],
-    caseStudy: {
-      overview: "Engineering institutions frequently suffer from academic silos. High-quality course material, lab manuals, and exam prep repositories produced in one department remain inaccessible to colleagues in adjacent engineering fields.",
-      problem: "Keyword-based file searches fail when faculty describe concepts using differing terminology (e.g., 'Convolutional Neural Networks' vs 'Deep Learning Computer Vision Architectures').",
-      solution: "Developed an intelligent resource repository utilizing dense vector embeddings. Uploaded PDFs are automatically parsed, chunked, and embedded into pgvector, allowing faculty to search by natural conceptual intent.",
-      architecture: [
-        { layer: "Frontend UI", tech: "React SPA", detail: "Drag-and-drop file upload zone, instant PDF preview modal, category tabs, and real-time search suggestions." },
-        { layer: "API & Workers", tech: "FastAPI + Python", detail: "Asynchronous REST endpoints processing document uploads, metadata extraction, and vector pipeline triggers." },
-        { layer: "Vector Database", tech: "PostgreSQL with pgvector", detail: "Stores document embeddings alongside relational author/department metadata for fast cosine similarity joins." }
-      ],
-      keyChallenges: [
-        {
-          challenge: "Heavy PDF parsing bottlenecking request timeouts on multi-page slide decks.",
-          resolution: "Decoupled extraction into asynchronous background worker tasks with job IDs, returning instant optimistic upload receipts to the client."
-        },
-        {
-          challenge: "Departmental access governance and unauthorized file edits.",
-          resolution: "Engineered JWT-backed role permissions with immutable revision history for published academic assets."
-        }
-      ],
-      outcome: "Successfully presented as an institutional innovation project, enabling instant cross-departmental material discovery with under 250ms vector query times."
-    }
-  },
-  {
     id: "ocean-data-3d-visualizer",
-    title: "Interactive 3D Ocean Data Visualization",
+    title: "3D Indian Ocean Visualization Platform (SIH Prototype)",
     featured: true,
+    has3DInteractive: true,
     category: "3D Graphics & Data",
     categoryKey: "dataviz",
-    status: "Completed",
+    status: "Completed Prototype",
     timeline: "2024",
-    oneLiner: "Interactive WebGL 3D globe and volume explorer visualizing oceanographic temperature, salinity, and current vectors.",
-    role: "Lead Graphics & Visualization Developer",
-    teamSize: "Individual / Research Prototype",
-    contribution: "Created interactive 3D WebGL scenes using Three.js, built dynamic depth layer slicing tools, mapped numerical ocean model scalar matrices to custom color ramps, and optimized rendering loops for smooth cross-device performance.",
-    technologies: ["Three.js", "WebGL", "JavaScript (ES6+)", "Python", "HTML5 Canvas", "CSS3"],
-    accentColor: "#38bdf8",
+    imageUrl: "/images/projects/ocean-data-3d-visualizer.jpg",
+    oneLiner: "Interactive WebGL 3D globe and volume explorer visualizing oceanographic temperature, salinity, and current vectors from numerical models.",
+    role: "Individual / SIH Prototype Developer",
+    teamSize: "Individual / SIH Prototype Developer",
+    contribution: "Created interactive 3D WebGL scenes using Three.js, built dynamic depth-layer slicing tools (0m to 4000m), mapped numerical ocean model scalar matrices (NetCDF) to custom color ramps, and optimized rendering loops for smooth cross-device performance.",
+    technologies: ["Three.js", "WebGL", "JavaScript (ES6+)", "Python", "NetCDF Parsing", "CSS3"],
+    accentColor: "#D96846",
     demoUrl: "https://github.com/balasubbramanian",
     githubUrl: "https://github.com/balasubbramanian/ocean-data-3d-visualization",
     highlights: [
@@ -132,6 +91,141 @@ export const projectsData = [
     }
   },
   {
+    id: "diabetic-retinopathy-screening",
+    title: "Diabetic Retinopathy Screening Prototype",
+    featured: true,
+    category: "AI & Healthcare UI",
+    categoryKey: "ai",
+    status: "Prototype / Research Concept",
+    timeline: "2024",
+    imageUrl: "/images/projects/diabetic-retinopathy-screening.jpg",
+    oneLiner: "Offline-oriented web interface prototype designed for automated diabetic retinopathy screening workflows and image triage in low-connectivity clinics.",
+    role: "UI/UX & AI Pipeline Designer",
+    teamSize: "Academic Research Prototype",
+    contribution: "Designed offline-first web client architecture, conceptualized high-contrast fundus retinal image capture workflow, and structured classification inference pipeline with localized diagnostic score cards.",
+    technologies: ["React", "Python", "TensorFlow / Keras", "OpenCV", "Offline Storage API", "CSS Modules"],
+    accentColor: "#D96846",
+    demoUrl: "https://github.com/balasubbramanian",
+    githubUrl: "https://github.com/balasubbramanian/diabetic-retinopathy-screening",
+    highlights: [
+      "Offline-first client workflow designed specifically for rural primary health center environments",
+      "Fundus photography quality checklist with automated glare and focus validation feedback",
+      "Multi-stage severity rating concept (No DR, Mild, Moderate, Severe, Proliferative)",
+      "Clear distinction: Designed as an exploratory screening prototype, not a certified clinical device"
+    ],
+    caseStudy: {
+      overview: "Diabetic retinopathy is a leading cause of preventable blindness. In rural healthcare centers, patients face extended delays before receiving ophthalmological consultations due to remote clinic locations.",
+      problem: "Screening solutions often require high-bandwidth cloud uploads of heavy retinal images and complex proprietary software, preventing real-time preliminary triage at point-of-care.",
+      solution: "Conceptualized an offline-capable web application that guides community health workers through retinal fundus image capture, applies local contrast-enhancement filters, and provides a structured screening triage summary.",
+      architecture: [
+        { layer: "Frontend Triage UI", tech: "React SPA + Web Workers", detail: "Zero-latency patient queue, offline image cache via IndexedDB, and instant quality check indicators." },
+        { layer: "Image Processing", tech: "Canvas API & OpenCV.js", detail: "Green-channel extraction, illumination normalization, and lesion area magnification." },
+        { layer: "Inference Model Pipeline", tech: "MobileNet / DenseNet Prototype", detail: "Lightweight convolutional architecture trained on open retinal fundus datasets for screening prioritization." }
+      ],
+      keyChallenges: [
+        {
+          challenge: "Variable image illumination and poor focus in handheld fundus cameras.",
+          resolution: "Formulated client-side image sharpness heuristics based on Laplacian variance to prompt the operator for immediate re-capture."
+        },
+        {
+          challenge: "Ethical boundaries and diagnostic transparency.",
+          resolution: "Implemented transparent confidence score cards with mandatory clinical disclaimers reminding users that the prototype serves solely as triage prioritization assistance."
+        }
+      ],
+      outcome: "A thoughtfully engineered healthcare technology prototype illustrating compassionate UI design, offline system resilience, and responsible AI communication."
+    }
+  },
+  {
+    id: "faculty-resource-platform",
+    title: "Faculty Knowledge & Resource Platform",
+    featured: false,
+    category: "AI & Full-Stack",
+    categoryKey: "ai",
+    status: "Completed",
+    timeline: "2024",
+    imageUrl: "/images/projects/faculty-resource-platform.jpg",
+    oneLiner: "Cross-department academic repository with intelligent semantic search and PDF lecture syllabus matching.",
+    role: "Full-Stack & Backend Integration Lead",
+    teamSize: "Team Project (3 Members)",
+    contribution: "Built the unified React/Next user experience, implemented FastAPI document ingestion pipelines with PyMuPDF, configured PostgreSQL vector similarity queries, and designed the permission-governed resource upload dashboard.",
+    technologies: ["React", "FastAPI", "Python", "PostgreSQL", "pgvector", "PyMuPDF", "Docker"],
+    accentColor: "#D96846",
+    demoUrl: "https://github.com/balasubbramanian",
+    githubUrl: "https://github.com/balasubbramanian/faculty-resource-platform",
+    highlights: [
+      "Semantic vector search over lecture notes, question banks, and research publications",
+      "Automated PDF syllabus indexing and tag generation via PyMuPDF text extraction",
+      "Departmental knowledge hub bridging interdisciplinary teaching materials",
+      "Role-based access control with peer ratings and commentary threads"
+    ],
+    caseStudy: {
+      overview: "Engineering institutions frequently suffer from academic silos. High-quality course material, lab manuals, and exam prep repositories produced in one department remain inaccessible to colleagues in adjacent engineering fields.",
+      problem: "Keyword-based file searches fail when faculty describe concepts using differing terminology (e.g., 'Convolutional Neural Networks' vs 'Deep Learning Computer Vision Architectures').",
+      solution: "Developed an intelligent resource repository utilizing dense vector embeddings. Uploaded PDFs are automatically parsed, chunked, and embedded into pgvector, allowing faculty to search by natural conceptual intent.",
+      architecture: [
+        { layer: "Frontend UI", tech: "React SPA", detail: "Drag-and-drop file upload zone, instant PDF preview modal, category tabs, and real-time search suggestions." },
+        { layer: "API & Workers", tech: "FastAPI + Python", detail: "Asynchronous REST endpoints processing document uploads, metadata extraction, and vector pipeline triggers." },
+        { layer: "Vector Database", tech: "PostgreSQL with pgvector", detail: "Stores document embeddings alongside relational author/department metadata for fast cosine similarity joins." }
+      ],
+      keyChallenges: [
+        {
+          challenge: "Heavy PDF parsing bottlenecking request timeouts on multi-page slide decks.",
+          resolution: "Decoupled extraction into asynchronous background worker tasks with job IDs, returning instant optimistic upload receipts to the client."
+        },
+        {
+          challenge: "Departmental access governance and unauthorized file edits.",
+          resolution: "Engineered JWT-backed role permissions with immutable revision history for published academic assets."
+        }
+      ],
+      outcome: "Successfully presented as an institutional innovation project, enabling instant cross-departmental material discovery with under 250ms vector query times."
+    }
+  },
+  {
+    id: "gemini-events-app",
+    title: "Gemini-Powered Event Discovery & Planner",
+    featured: false,
+    category: "AI & Full-Stack",
+    categoryKey: "ai",
+    status: "Completed Prototype",
+    timeline: "2024",
+    imageUrl: "/images/projects/gemini-events-app.jpg",
+    oneLiner: "Intelligent developer conference navigator that parses unstructured technical schedules using Google Gemini API to generate personalized learning agendas.",
+    role: "Full-Stack & Gemini API Integration Lead",
+    teamSize: "Individual / Hackathon Prototype",
+    contribution: "Integrated Gemini 1.5 API with structured JSON output schema to parse unstructured event timetables, built interactive React timeline UI with conflict resolution, and configured client-side calendar export.",
+    technologies: ["React", "Google Gemini API", "Node.js", "Express", "Vite", "JSON Schema"],
+    accentColor: "#D96846",
+    demoUrl: "https://github.com/balasubbramanian",
+    githubUrl: "https://github.com/balasubbramanian/gemini-events-planner",
+    highlights: [
+      "Gemini-driven semantic session categorization by track, difficulty level, and engineering focus",
+      "Automated personalized conflict-free itinerary synthesis matching developer goals",
+      "One-click iCal & Google Calendar event sync format generation",
+      "Strict JSON schema enforcement preventing hallucinated speakers or invalid session times"
+    ],
+    caseStudy: {
+      overview: "Multi-track tech conferences and hackathons often publish sprawling, unformatted PDF or raw text schedules. Attendees frequently struggle to identify relevant sessions that align with their specific skill level without overlapping time slots.",
+      problem: "Static schedule tables lack semantic understanding of topics and cannot automatically resolve overlapping multi-track workshop timings based on an attendee's custom profile.",
+      solution: "Engineered an intelligent event planner utilizing Google Gemini API. The app parses unstructured speaker bios and track listings into structured schedule objects, analyzes attendee skill interests (e.g., 'Distributed Systems + React 18'), and computes an optimized, clash-free daily schedule.",
+      architecture: [
+        { layer: "Frontend Experience", tech: "React + Vite", detail: "Interactive timeline grid, session bookmarking, track filtering, and drag-and-drop itinerary reordering." },
+        { layer: "AI Integration Gateway", tech: "Node.js + Google Gemini SDK", detail: "Structured prompt workflows utilizing system instructions and schema-guided JSON responses." },
+        { layer: "Export Engine", tech: "iCalendar (.ics) Generator", detail: "Transforms synthesized agenda into universally importable calendar invites with reminder alerts." }
+      ],
+      keyChallenges: [
+        {
+          challenge: "AI hallucinations in session start/end timestamps when parsing non-standard schedule strings.",
+          resolution: "Implemented rigorous zod / JSON Schema validation on Gemini responses paired with deterministic fallback regex anchors for verified schedule consistency."
+        },
+        {
+          challenge: "Session conflict overlaps when an attendee selects two simultaneous high-priority workshops.",
+          resolution: "Designed a lightweight interval scheduling algorithm in JavaScript that flags overlapping time slots and recommends priority or recorded alternatives."
+        }
+      ],
+      outcome: "A functional, verified AI prototype demonstrating practical application of Large Language Models to solve everyday conference and hackathon attendee pain points."
+    }
+  },
+  {
     id: "website-knowledge-chatbot",
     title: "AI Knowledge Chatbot",
     featured: false,
@@ -139,12 +233,13 @@ export const projectsData = [
     categoryKey: "ai",
     status: "Completed",
     timeline: "2024",
+    imageUrl: "/images/projects/website-knowledge-chatbot.jpg",
     oneLiner: "Context-aware conversational interface with live Markdown rendering, typing animations, and theme personalization.",
     role: "Frontend & Chat UI Developer",
     teamSize: "Individual",
-    contribution: "Designed sleek dark/light dual-theme conversational UI, implemented token-by-token simulated streaming, Markdown code snippet highlighting, and clean message state persistence.",
+    contribution: "Designed sleek dual-theme conversational UI, implemented token-by-token simulated streaming, Markdown code snippet highlighting, and clean message state persistence.",
     technologies: ["React", "Vite", "JavaScript", "Context API", "CSS Modules"],
-    accentColor: "#10b981",
+    accentColor: "#D96846",
     demoUrl: "https://github.com/balasubbramanian",
     githubUrl: "https://github.com/balasubbramanian/website-knowledge-chatbot",
     highlights: [
@@ -178,12 +273,13 @@ export const projectsData = [
     categoryKey: "fullstack",
     status: "Completed Prototype",
     timeline: "2024",
+    imageUrl: "/images/projects/thaiyal-learning-app.jpg",
     oneLiner: "Bilingual (Tamil / English) digital crafting portal with interactive garment measurement calculators and visual stitch diagrams.",
     role: "Full-Stack Developer & UX Designer",
     teamSize: "Individual",
     contribution: "Architected complete bilingual state architecture, built interactive mathematical garment calculation modules, designed intuitive SVG stitch diagrams, and implemented offline lesson bookmarking.",
     technologies: ["React", "JavaScript", "SVG Animations", "CSS3", "LocalStorage API"],
-    accentColor: "#f59e0b",
+    accentColor: "#D96846",
     demoUrl: "https://github.com/balasubbramanian",
     githubUrl: "https://github.com/balasubbramanian/thaiyal-learning-app",
     highlights: [
@@ -217,12 +313,13 @@ export const projectsData = [
     categoryKey: "fullstack",
     status: "Completed Showcase",
     timeline: "2024",
+    imageUrl: "/images/projects/srinivasa-textile-showcase.jpg",
     oneLiner: "High-fidelity digital showcase celebrating traditional South Indian handloom sarees with weave classifications and artisan navigation.",
     role: "Frontend Developer & Digital Stylist",
     teamSize: "Individual",
     contribution: "Built responsive catalog grid with dual theme support, crafted authentic Tamil weave classification filters (Kanchi, Chettinad, Soft Silk), and embedded interactive artisan shop locator.",
     technologies: ["React", "Vanilla CSS", "Responsive Grid", "Intersection Observer"],
-    accentColor: "#ec4899",
+    accentColor: "#D96846",
     demoUrl: "https://github.com/balasubbramanian",
     githubUrl: "https://github.com/balasubbramanian/srinivasa-textile-showcase",
     highlights: [

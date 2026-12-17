@@ -6,10 +6,14 @@ import { profileData } from '../../data/profileData';
 import { projectsData } from '../../data/projectsData';
 import { skillsData } from '../../data/skillsData';
 import { hackathonsData } from '../../data/hackathonsData';
+import { trackAnalyticsEvent } from '../../services/api';
 import './ResumeModal.css';
 
 export default function ResumeModal({ isOpen, onClose }) {
   useEffect(() => {
+    if (isOpen) {
+      trackAnalyticsEvent('resume_modal_open', 'Resume Viewed');
+    }
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && isOpen) onClose();
     };
@@ -26,10 +30,12 @@ export default function ResumeModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   const handlePrint = () => {
+    trackAnalyticsEvent('resume_download', 'Print Triggered');
     window.print();
   };
 
   const handleDownload = () => {
+    trackAnalyticsEvent('resume_download', 'PDF Downloaded');
     try {
       confetti({
         particleCount: 50,
@@ -67,24 +73,33 @@ export default function ResumeModal({ isOpen, onClose }) {
 
         {/* Printable / Rendered Resume Sheet */}
         <div className="resume-sheet" id="printable-resume">
-          {/* Header */}
-          <header className="resume-personal">
-            <h1 className="resume-name" id="resume-title">{profileData.name}</h1>
-            <p className="resume-target-title">{profileData.headline} · AI & Data Science Graduate</p>
+          {/* Header with Portrait */}
+          <header className="resume-personal resume-header-with-photo">
+            <div className="resume-photo-frame">
+              <img
+                src={profileData.portraitUrl}
+                alt={profileData.name}
+                className="resume-photo"
+              />
+            </div>
+            <div className="resume-header-text-block">
+              <h1 className="resume-name" id="resume-title">{profileData.name}</h1>
+              <p className="resume-target-title">{profileData.headline} · AI & Data Science Graduate</p>
 
-            <div className="resume-contact-row">
-              <span className="contact-item">
-                <MapPin size={13} /> {profileData.location}
-              </span>
-              <span className="contact-item">
-                <Mail size={13} /> {profileData.socialLinks.email}
-              </span>
-              <a href={profileData.socialLinks.github} target="_blank" rel="noopener noreferrer" className="contact-item link">
-                <Github size={13} /> github.com/balasubbramanian
-              </a>
-              <a href={profileData.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="contact-item link">
-                <Linkedin size={13} /> linkedin.com/in/bala-subbramanian
-              </a>
+              <div className="resume-contact-row">
+                <span className="contact-item">
+                  <MapPin size={13} /> {profileData.location}
+                </span>
+                <span className="contact-item">
+                  <Mail size={13} /> {profileData.socialLinks.email}
+                </span>
+                <a href={profileData.socialLinks.github} target="_blank" rel="noopener noreferrer" className="contact-item link">
+                  <Github size={13} /> github.com/balasubbramanian
+                </a>
+                <a href={profileData.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="contact-item link">
+                  <Linkedin size={13} /> linkedin.com/in/bala-subbramanian
+                </a>
+              </div>
             </div>
           </header>
 

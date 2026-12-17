@@ -1,51 +1,78 @@
-import React from 'react';
-import { ArrowRight, Terminal, Mail, Sparkles, MapPin, CheckCircle2, FileText, Code2, Layers, Cpu } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, Mail, Sparkles, MapPin, FileText, Code2, ChevronDown, User, Box, GraduationCap, Send } from 'lucide-react';
 import { Github, Linkedin } from '../../components/Icons';
 import { profileData } from '../../data/profileData';
+import Hero3DScene from '../../components/Hero3D/Hero3DScene';
 import './Hero.css';
 
-export default function Hero({ onOpenTerminal, onOpenResume }) {
+export default function Hero({ onOpenResume }) {
+  const [visualMode, setVisualMode] = useState('portrait'); // 'portrait' | '3d'
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -14;
+    setTilt({ x, y });
+  };
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
+
   return (
     <section id="hero" className="hero-section">
       <div className="container hero-container">
-        {/* Left Column: Core Positioning */}
+        {/* Left Column: Core Positioning & Identity */}
         <div className="hero-content">
           <div className="hero-status-pill">
             <span className="pulsing-green-dot" />
             <span className="status-text">{profileData.availability}</span>
           </div>
 
+          <div className="hero-eyebrow-tag">
+            <Sparkles size={14} className="text-terracotta" />
+            <span>HELLO, I'M {profileData.name.toUpperCase()}</span>
+          </div>
+
           <h1 className="hero-headline">
-            Ideas <span className="arrow-accent">→</span> Code <span className="arrow-accent">→</span> <span className="text-gradient">Impact</span>
+            {profileData.headline}
           </h1>
 
           <div className="hero-subheadline-wrapper">
             <h2 className="hero-subheadline">
-              {profileData.headline}
-              <span className="headline-divider">|</span>
-              <span className="hero-degree-badge">B.Tech AI & Data Science</span>
+              <span className="hero-specialization">{profileData.roleSpecialization}</span>
             </h2>
+            <p className="hero-degree-line">
+              <GraduationCap size={16} className="text-terracotta" />
+              <span>B.Tech in Artificial Intelligence & Data Science · Ramco Institute of Technology (Class of 2025)</span>
+            </p>
           </div>
 
           <p className="hero-lead">
-            I’m <strong className="text-white">{profileData.name}</strong>, a developer graduated from <em>Ramco Institute of Technology</em>. I architect practical, user-centered web applications, combining responsive frontend systems with solid APIs and data modeling.
+            {profileData.heroIntro}
           </p>
+
+          <div className="hero-signature-quote">
+            <span className="quote-accent">“</span>
+            <span>{profileData.supportingLine}</span>
+          </div>
 
           {/* Primary Action Buttons */}
           <div className="hero-actions">
             <a href="#projects" className="btn btn-primary btn-lg">
-              <span>Explore Projects</span>
+              <span>Explore My Work</span>
               <ArrowRight size={18} />
             </a>
 
-            <button onClick={onOpenResume} className="btn btn-secondary btn-lg">
-              <FileText size={18} />
-              <span>Verified Resume</span>
-            </button>
+            <a href="#contact" className="btn btn-secondary btn-lg">
+              <Send size={18} />
+              <span>Let's Talk</span>
+            </a>
 
-            <button onClick={onOpenTerminal} className="btn btn-outline-cyan btn-lg">
-              <Terminal size={18} />
-              <span>Launch Terminal</span>
+            <button onClick={onOpenResume} className="btn btn-outline-cyan btn-lg">
+              <FileText size={18} />
+              <span>Download Resume</span>
             </button>
           </div>
 
@@ -83,86 +110,92 @@ export default function Hero({ onOpenTerminal, onOpenResume }) {
             </div>
 
             <div className="hero-location-tag">
-              <MapPin size={14} className="text-cyan" />
+              <MapPin size={14} className="text-terracotta" />
               <span>{profileData.location}</span>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Interactive "Ideas → Code → Impact" Visual Canvas */}
-        <div className="hero-visual">
-          <div className="glass-card pipeline-card">
-            <div className="pipeline-card-top">
-              <div className="terminal-dots">
-                <span className="dot dot-red" />
-                <span className="dot dot-yellow" />
-                <span className="dot dot-green" />
-              </div>
-              <span className="pipeline-badge">Live System Architecture</span>
-            </div>
-
-            {/* Stage 1: Ideas */}
-            <div className="pipeline-node node-ideas">
-              <div className="node-icon-wrap cyan-glow">
-                <Sparkles size={20} className="text-cyan" />
-              </div>
-              <div className="node-content">
-                <div className="node-header">
-                  <span className="node-step">01. IDEATION</span>
-                  <span className="node-status">Verified Need</span>
-                </div>
-                <h4 className="node-title">Human Problems & Spatial Modeling</h4>
-                <p className="node-desc">Analyzing student admission friction, academic silos, and complex scientific datasets.</p>
-              </div>
-            </div>
-
-            <div className="pipeline-connector">
-              <div className="connector-line" />
-              <div className="connector-pulse" />
-            </div>
-
-            {/* Stage 2: Code */}
-            <div className="pipeline-node node-code">
-              <div className="node-icon-wrap violet-glow">
-                <Code2 size={20} className="text-violet" />
-              </div>
-              <div className="node-content">
-                <div className="node-header">
-                  <span className="node-step">02. ENGINEERING</span>
-                  <span className="node-status">Full-Stack Core</span>
-                </div>
-                <h4 className="node-title">React · FastAPI · PostgreSQL · 3D</h4>
-                <p className="node-desc">Translating logic into component architectures, spatial indexing, and sub-100ms vector search.</p>
-              </div>
-            </div>
-
-            <div className="pipeline-connector">
-              <div className="connector-line" />
-              <div className="connector-pulse" />
-            </div>
-
-            {/* Stage 3: Impact */}
-            <div className="pipeline-node node-impact">
-              <div className="node-icon-wrap emerald-glow">
-                <CheckCircle2 size={20} className="text-emerald" />
-              </div>
-              <div className="node-content">
-                <div className="node-header">
-                  <span className="node-step">03. IMPACT</span>
-                  <span className="node-status">Production Ready</span>
-                </div>
-                <h4 className="node-title">100+ Colleges Mapped · SIH · TechFest</h4>
-                <p className="node-desc">Measurable student utility, 60fps scientific graphics, and coordinated 150+ hackathon participants.</p>
-              </div>
-            </div>
-
-            {/* Live Interactive Footer */}
-            <div className="pipeline-card-bottom">
-              <div className="code-snippet-preview">
-                <code>const impact = await bala.build({'{'} idea, precision: 'high' {'}'});</code>
-              </div>
-            </div>
+        {/* Right Column: Prominent Portrait Showcase (Zero Architecture Clutter) */}
+        <div className="hero-visual-col">
+          {/* Mode Switcher Tabs */}
+          <div className="visual-mode-toggle" role="tablist" aria-label="Visual presentation mode">
+            <button
+              onClick={() => setVisualMode('portrait')}
+              className={`mode-btn ${visualMode === 'portrait' ? 'active' : ''}`}
+              role="tab"
+              aria-selected={visualMode === 'portrait'}
+            >
+              <User size={14} />
+              <span>Profile Portrait</span>
+            </button>
+            <button
+              onClick={() => setVisualMode('3d')}
+              className={`mode-btn ${visualMode === '3d' ? 'active' : ''}`}
+              role="tab"
+              aria-selected={visualMode === '3d'}
+            >
+              <Box size={14} />
+              <span>Interactive 3D Sphere</span>
+            </button>
           </div>
+
+          {/* Dynamic Visual Content */}
+          {visualMode === 'portrait' ? (
+            <div
+              className="portrait-showcase-wrapper"
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+            >
+              {/* Outer decorative terracotta framing */}
+              <div
+                className="portrait-frame"
+                style={{
+                  transform: `perspective(1000px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`
+                }}
+              >
+                <div className="portrait-offset-glow" />
+                <div className="portrait-accent-border" />
+                
+                {/* Main Portrait Image */}
+                <div className="portrait-image-container">
+                  <img
+                    src={profileData.portraitUrl}
+                    alt="Bala Subbramanian I — Full-Stack Developer Portrait"
+                    className="portrait-img"
+                    loading="eager"
+                  />
+                  <div className="portrait-gradient-overlay" />
+                </div>
+
+                {/* Floating Tag 1: Top Right */}
+                <div className="portrait-badge badge-top-right">
+                  <Code2 size={14} className="text-terracotta" />
+                  <span>Full-Stack Dev</span>
+                </div>
+
+                {/* Floating Tag 2: Bottom Left */}
+                <div className="portrait-badge badge-bottom-left">
+                  <GraduationCap size={14} className="text-terracotta" />
+                  <span>AI & DS '25 · RIT</span>
+                </div>
+
+                {/* Floating Tag 3: Bottom Right */}
+                <div className="portrait-badge badge-bottom-right">
+                  <Sparkles size={14} className="text-terracotta" />
+                  <span>8+ Practical Projects</span>
+                </div>
+              </div>
+
+              {/* Caption Tag */}
+              <div className="portrait-caption">
+                <span className="caption-dot" />
+                <span>Bala Subbramanian I · Full-Stack Developer</span>
+              </div>
+            </div>
+          ) : (
+            <Hero3DScene />
+          )}
         </div>
       </div>
 
@@ -177,6 +210,12 @@ export default function Hero({ onOpenTerminal, onOpenResume }) {
           ))}
         </div>
       </div>
+
+      {/* Hero Scroll Down Indicator */}
+      <a href="#about" className="hero-scroll-indicator" aria-label="Scroll to About section">
+        <span>Scroll to explore</span>
+        <ChevronDown size={16} className="scroll-bounce" />
+      </a>
     </section>
   );
 }

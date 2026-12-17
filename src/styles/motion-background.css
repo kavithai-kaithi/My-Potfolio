@@ -1,0 +1,181 @@
+/* =========================================================
+   Bala.dev — Warm Terracotta & Charcoal Motion Background
+   ========================================================= */
+
+/* Base Fixed Layer with Slow Drifting Dot Matrix */
+.portfolio-motion-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--bg-base);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 28px 28px;
+  animation: dotGridDrift 28s linear infinite;
+  transition: background-color 0.35s ease;
+}
+
+/* Orb 1: Warm Terracotta Coral Glow (Matches BI Logo & Active Pills) */
+.portfolio-motion-bg::before {
+  content: "";
+  position: absolute;
+  top: -8%;
+  left: 14%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--orb-terracotta) 0%, transparent 70%);
+  filter: blur(45px);
+  will-change: transform;
+  animation: floatTerracotta 16s ease-in-out infinite alternate;
+}
+
+/* Orb 2: Soft Warm Sand Glow (Balances Right & Lower Viewport) */
+.portfolio-motion-bg::after {
+  content: "";
+  position: absolute;
+  bottom: 4%;
+  right: 12%;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--orb-warm-sand) 0%, transparent 70%);
+  filter: blur(55px);
+  will-change: transform;
+  animation: floatWarmSand 22s ease-in-out infinite alternate;
+}
+
+/* Orb 3: Subtle Sage Accent Glow (Subtle nod to Completed status badges) */
+.portfolio-orb-sage {
+  position: fixed;
+  top: 42%;
+  right: 6%;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--orb-sage) 0%, transparent 70%);
+  filter: blur(50px);
+  will-change: transform;
+  animation: floatSage 26s ease-in-out infinite alternate;
+}
+
+/* Soft Vignette Mask so dot grid fades cleanly at screen edges */
+.portfolio-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 55%,
+    var(--vignette-edge) 100%
+  );
+}
+
+/* Subtle Matte Grain Overlay (eliminates banding on large dark displays) */
+.portfolio-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Desktop Cursor Spotlight */
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    350px circle at var(--mouse-x, 50vw) var(--mouse-y, 35vh),
+    var(--spotlight-color),
+    transparent 70%
+  );
+  transition: opacity var(--transition-normal);
+}
+
+/* Responsive Orb Sizing on Smaller Screens */
+@media (max-width: 767px) {
+  .portfolio-motion-bg::before {
+    width: 320px;
+    height: 320px;
+    left: -10%;
+  }
+  .portfolio-motion-bg::after {
+    width: 300px;
+    height: 300px;
+    right: -10%;
+  }
+  .portfolio-orb-sage {
+    width: 240px;
+    height: 240px;
+  }
+}
+
+/* Smooth GPU-Composited Keyframes */
+@keyframes dotGridDrift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 28px 28px;
+  }
+}
+
+@keyframes floatTerracotta {
+  0% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(35px, 25px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-20px, 45px, 0) scale(0.96);
+  }
+}
+
+@keyframes floatWarmSand {
+  0% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-30px, -25px, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(20px, -40px, 0) scale(0.97);
+  }
+}
+
+@keyframes floatSage {
+  0% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 20px, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(18px, -22px, 0) scale(0.97);
+  }
+}
+
+/* Accessibility: Respect OS Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-motion-bg,
+  .portfolio-motion-bg::before,
+  .portfolio-motion-bg::after,
+  .portfolio-orb-sage {
+    animation: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-spotlight {
+    display: none;
+  }
+}

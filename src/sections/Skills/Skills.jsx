@@ -11,6 +11,7 @@ export default function Skills() {
       case 'Layout': return <Layout size={22} className="text-cyan" />;
       case 'Server': return <Server size={22} className="text-violet" />;
       case 'Database': return <Database size={22} className="text-cyan" />;
+      case 'Sparkles': return <Sparkles size={22} className="text-violet" />;
       default: return <Cpu size={22} className="text-emerald" />;
     }
   };
@@ -21,14 +22,14 @@ export default function Skills() {
         {/* Section Header */}
         <div className="section-header">
           <div className="section-eyebrow">
-            <Cpu size={14} />
+            <Cpu size={14} className="text-terracotta" />
             <span>Demonstrated Competencies</span>
           </div>
           <h2 className="section-title">
-            Technical Stack & <span className="text-gradient">Core Capabilities</span>
+            Technical Stack & <span className="text-terracotta">Core Capabilities</span>
           </h2>
           <p className="section-subtitle">
-            Every technology listed below has been actively utilized in real-world application builds. Click any skill to inspect the projects that demonstrate it.
+            Practical technologies and tools used across academic projects, prototypes, hackathons, and ongoing learning. Click any skill to inspect the projects that demonstrate it.
           </p>
         </div>
 

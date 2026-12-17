@@ -1,23 +1,27 @@
 .about-section {
   position: relative;
+  padding: 4.5rem 0;
 }
 
 .about-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 2.25rem;
   align-items: start;
 }
 
 @media (min-width: 992px) {
   .about-grid {
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 2.5rem;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.75rem;
   }
 }
 
 .bio-card {
   padding: 2.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
 }
 
 .about-card-title {
@@ -36,16 +40,19 @@
 
 .bio-text {
   font-size: 1.02rem;
-  line-height: 1.7;
+  line-height: 1.75;
   color: var(--text-secondary);
 }
 
 .quote-box {
-  background: rgba(6, 182, 212, 0.05);
-  border-left: 3px solid var(--cyan-bright);
+  background: var(--accent-subtle);
+  border-left: 3px solid var(--accent-primary);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   padding: 1.25rem 1.5rem;
   margin-bottom: 2rem;
+  border: 1px solid var(--border-subtle);
+  border-left-width: 3px;
+  border-left-color: var(--accent-primary);
 }
 
 .quote-text {
@@ -85,134 +92,143 @@
 }
 
 .pillar-title {
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .pillar-desc {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
   line-height: 1.5;
 }
 
-/* Education Column */
-.about-education-col {
+/* ============================================================
+   2X2 FACT CARDS GRID (BLUEPRINT SPECIFICATION)
+   ============================================================ */
+.about-facts-col {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
-.education-card {
-  padding: 2rem;
+.fact-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
 }
 
-.edu-top-badge {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.25rem;
+@media (min-width: 640px) {
+  .fact-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.edu-degree {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.35;
-  margin-bottom: 0.35rem;
-}
-
-.edu-institution {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--cyan-bright);
-  margin-bottom: 0.2rem;
-}
-
-.edu-location {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.edu-divider {
-  height: 1px;
-  background: var(--border-subtle);
-  margin: 1.5rem 0;
-}
-
-.coursework-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 1rem;
-}
-
-.coursework-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.75rem;
-}
-
-.course-tag {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  padding: 0.3rem 0.65rem;
-  background: rgba(255, 255, 255, 0.04);
+.fact-card {
+  padding: 1.4rem;
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-}
-
-[data-theme="light"] .course-tag {
-  background: rgba(15, 23, 42, 0.04);
-  border-color: rgba(15, 23, 42, 0.1);
-  color: var(--text-primary);
-}
-
-/* Quick Facts */
-.quick-facts-card {
-  padding: 1.75rem;
-}
-
-.facts-heading {
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: var(--text-primary);
-}
-
-.facts-list {
-  list-style: none;
+  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
+  gap: 0.85rem;
+  transition: transform var(--transition-normal), border-color var(--transition-normal);
+}
+
+.fact-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 8px 24px rgba(217, 104, 70, 0.12);
+}
+
+.fact-card-header {
+  display: flex;
+  align-items: center;
   gap: 0.75rem;
 }
 
-.facts-list li {
+.fact-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: var(--accent-subtle);
+  border: 1px solid var(--border-medium);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  font-size: 0.9rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.facts-list li:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .fact-label {
-  color: var(--text-muted);
-  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-primary);
+  display: block;
 }
 
-.fact-val {
-  font-weight: 600;
-  text-align: right;
+.fact-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.fact-desc {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.fact-tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.fact-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Quick Resume CTA Banner */
+.about-resume-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  flex-wrap: wrap;
+}
+
+.resume-cta-content {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+  min-width: 240px;
+}
+
+.resume-cta-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.15rem;
+}
+
+.resume-cta-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
 }
