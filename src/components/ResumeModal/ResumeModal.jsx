@@ -90,14 +90,14 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <span className="contact-item">
                   <MapPin size={13} /> {profileData.location}
                 </span>
-                <span className="contact-item">
+                <a href={`mailto:${profileData.socialLinks.email}`} className="contact-item link">
                   <Mail size={13} /> {profileData.socialLinks.email}
-                </span>
+                </a>
                 <a href={profileData.socialLinks.github} target="_blank" rel="noopener noreferrer" className="contact-item link">
-                  <Github size={13} /> github.com/balasubbramanian
+                  <Github size={13} /> github.com/kavithai-kaithi
                 </a>
                 <a href={profileData.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="contact-item link">
-                  <Linkedin size={13} /> linkedin.com/in/bala-subbramanian
+                  <Linkedin size={13} /> linkedin.com/in/i-balasubbra-manian-64bb11385
                 </a>
               </div>
             </div>

@@ -66,6 +66,12 @@
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-primary);
+  word-break: break-all;
+}
+
+.email-address-link:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
 }
 
 .btn-copy {

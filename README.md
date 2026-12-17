@@ -93,7 +93,7 @@ Potfolio/
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/balasubbramanian/portfolio.git
+git clone https://github.com/kavithai-kaithi/portfolio.git
 cd portfolio
 
 # Install dependencies

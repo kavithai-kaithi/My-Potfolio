@@ -127,7 +127,13 @@ export default function Contact({ onOpenResume }) {
               <div className="email-copy-box">
                 <div className="email-info">
                   <span className="email-label">Verified Email Address:</span>
-                  <span className="email-address">{profileData.socialLinks.email}</span>
+                  <a
+                    href={`mailto:${profileData.socialLinks.email}`}
+                    className="email-address email-address-link"
+                    title={`Send email to ${profileData.socialLinks.email}`}
+                  >
+                    {profileData.socialLinks.email}
+                  </a>
                 </div>
                 <button
                   onClick={handleCopyEmail}
@@ -162,7 +168,7 @@ export default function Contact({ onOpenResume }) {
                   </div>
                   <div className="channel-info">
                     <span className="channel-name">GitHub</span>
-                    <span className="channel-detail">github.com/balasubbramanian</span>
+                    <span className="channel-detail">github.com/kavithai-kaithi</span>
                   </div>
                 </a>
 
@@ -177,7 +183,7 @@ export default function Contact({ onOpenResume }) {
                   </div>
                   <div className="channel-info">
                     <span className="channel-name">LinkedIn</span>
-                    <span className="channel-detail">linkedin.com/in/bala-subbramanian</span>
+                    <span className="channel-detail">linkedin.com/in/i-balasubbra-manian-64bb11385</span>
                   </div>
                 </a>
 

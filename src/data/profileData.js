@@ -64,10 +64,10 @@ export const profileData = {
   },
 
   socialLinks: {
-    github: "https://github.com/balasubbramanian",
-    linkedin: "https://linkedin.com/in/bala-subbramanian",
-    email: "balasubbramanian.dev@gmail.com",
-    portfolio: "https://balasubbramanian.dev"
+    github: "https://github.com/kavithai-kaithi",
+    linkedin: "https://www.linkedin.com/in/i-balasubbra-manian-64bb11385",
+    email: "ibalasubbramanian@gmail.com",
+    portfolio: "https://bala-dev-portfolio.onrender.com"
   },
 
   poetry: {
