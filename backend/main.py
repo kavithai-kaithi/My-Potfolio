@@ -1,12 +1,15 @@
+import os
 import time
 import json
+from pathlib import Path
 from datetime import datetime, timezone
 from contextlib import asynccontextmanager
 from typing import List, Optional
 
 from fastapi import FastAPI, HTTPException, Request, Response, status, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from .database import init_db, get_db, check_db_health
 from .schemas import (
@@ -20,12 +23,23 @@ from .schemas import (
 from .rate_limiter import contact_limiter, analytics_limiter
 
 START_TIME = time.time()
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DIST_DIR = ROOT_DIR / "dist"
+
+
+def get_client_ip(request: Request) -> str:
+    """Resolve visitor IP cleanly behind reverse proxies (e.g. Render)."""
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.client.host if request.client else "127.0.0.1"
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup: Ensure SQLite database schema & WAL mode are initialized
     init_db()
-    print("✓ [Database] SQLite WAL Database initialized successfully at backend/portfolio.db")
+    print("✓ [Database] SQLite WAL Database initialized successfully")
     yield
     # Shutdown
     print("✓ [Backend] FastAPI Portfolio Backend shutdown complete.")
@@ -79,8 +93,8 @@ def submit_contact_message(message_in: ContactMessageCreate, request: Request):
     Production contact submission handler.
     Validates input with Pydantic, checks rate limits, and persists into SQLite.
     """
-    # Rate Limiting based on client IP
-    client_ip = request.client.host if request.client else "127.0.0.1"
+    # Rate Limiting based on client IP (proxy-aware for Render)
+    client_ip = get_client_ip(request)
     if not contact_limiter.is_allowed(client_ip):
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
@@ -171,7 +185,7 @@ def record_analytics_event(event: AnalyticsEventCreate, request: Request):
     """
     Log real engagement metrics: resume downloads, project case study reads, and page visits.
     """
-    client_ip = request.client.host if request.client else "127.0.0.1"
+    client_ip = get_client_ip(request)
     if not analytics_limiter.is_allowed(client_ip):
         return {"status": "rate_limited_ignored"}
 
@@ -257,10 +271,10 @@ def get_system_stats():
         )
 
 # -------------------------------------------------------------
-# 4. Root Endpoint
+# 4. API Metadata & Production Frontend Serving (Render Unified)
 # -------------------------------------------------------------
-@app.get("/", tags=["Root"])
-def root():
+@app.get("/api", tags=["Root"])
+def api_info():
     return {
         "service": "Bala Subbramanian I — Full-Stack Portfolio Backend",
         "status": "Online",
@@ -273,3 +287,29 @@ def root():
             "/api/analytics/stats"
         ]
     }
+
+
+if DIST_DIR.is_dir():
+    assets_dir = DIST_DIR / "assets"
+    images_dir = DIST_DIR / "images"
+    if assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+    if images_dir.is_dir():
+        app.mount("/images", StaticFiles(directory=str(images_dir)), name="images")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_frontend(full_path: str):
+        """Serve built Vite static files and SPA fallback on Render."""
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="API endpoint not found")
+
+        dist_root = DIST_DIR.resolve()
+        candidate = (dist_root / full_path).resolve()
+        if full_path and candidate.is_relative_to(dist_root) and candidate.is_file():
+            return FileResponse(str(candidate))
+
+        return FileResponse(str(dist_root / "index.html"))
+else:
+    @app.get("/", tags=["Root"])
+    def root():
+        return api_info()

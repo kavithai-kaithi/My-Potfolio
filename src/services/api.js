@@ -3,7 +3,10 @@
  * Interfaces with Python FastAPI Backend & SQLite Database
  */
 
-const API_BASE = '/api';
+const ENV_API = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL.replace(/\/$/, '')}/api`
+  : '';
+const API_BASE = ENV_API || '/api';
 
 /**
  * Submit contact inquiry directly to Python FastAPI & SQLite database

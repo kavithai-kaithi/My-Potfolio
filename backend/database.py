@@ -3,9 +3,12 @@ import os
 from contextlib import contextmanager
 from datetime import datetime
 
-# Database path in the backend directory
+# Database path (supports Render Disk via DATABASE_PATH env var, defaults to backend/portfolio.db)
 DB_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(DB_DIR, "portfolio.db")
+DB_PATH = os.getenv("DATABASE_PATH", os.path.join(DB_DIR, "portfolio.db"))
+
+# Ensure parent directory exists if DATABASE_PATH points to a mounted volume
+os.makedirs(os.path.dirname(os.path.abspath(DB_PATH)), exist_ok=True)
 
 def init_db():
     """Initialize the SQLite database with high-performance WAL mode and schema."""

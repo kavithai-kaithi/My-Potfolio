@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: bala-dev-portfolio
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: RENDER
+        value: "true"
